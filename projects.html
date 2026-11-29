@@ -1,63 +1,130 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GitHub Projects by Pratik Kumar (itspsr)</title>
-  <meta name="description" content="Explore Pratik Kumar’s public GitHub repositories, including TrendPost, Draftlift, GitCrew, LimitLess AI, and data analytics projects.">
-  <link rel="canonical" href="https://itspsr.github.io/projects.html">
-  <style>
-    :root { color-scheme: light dark; }
-    body { font: 1rem/1.6 system-ui, sans-serif; max-width: 58rem; margin: auto; padding: 2rem 1.25rem; }
-    nav { display: flex; gap: 1rem; flex-wrap: wrap; }
-    h1 { line-height: 1.15; }
-    ul { padding-left: 1.4rem; }
-    li { margin-block: .65rem; }
-    li a { font-weight: 650; overflow-wrap: anywhere; }
-    p { margin: .25rem 0; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub Projects by Pratik Kumar (itspsr)</title>
+<meta name="description" content="Explore Pratik Kumar’s public GitHub repositories, including TrendPost, Draftlift, GitCrew, LimitLess AI, and data analytics projects.">
+<link rel="canonical" href="https://itspsr.github.io/projects.html">
+<meta name="theme-color" content="#060d16">
+<meta property="og:title" content="GitHub Projects by Pratik Kumar">
+<meta property="og:image" content="https://itspsr.github.io/orbit.webp">
+<style>
+:root{color-scheme:dark;--bg:#060d16;--ink:#effaff;--muted:#a9bdcc;--cyan:#8af8f2;--line:#233c4b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:5px}
+.wrap{width:min(1240px,calc(100% - 48px));margin-inline:auto}
+header{position:absolute;z-index:2;inset:0 0 auto}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:23px;border-bottom:1px solid #b9ebff38;font-size:.88rem}
+nav a{text-decoration:none}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.09em}
+.brand span{color:var(--cyan);font-size:1.35rem}
+.hero{min-height:clamp(510px,68vw,790px);position:relative;display:grid;align-items:center;isolation:isolate;overflow:hidden}
+.hero picture,.hero img,.hero::before{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero img{object-fit:cover;object-position:65% center;animation:drift 15s ease-in-out 2 alternate both}
+.hero::before{content:"";z-index:-1;background:linear-gradient(0deg,var(--bg),transparent 34%),linear-gradient(90deg,#060d16d9 0%,#060d166e 55%,transparent 100%)}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.045) translate(-.5%,.5%)}}
+.hero-copy{padding-block:100px 54px}
+.kicker{color:var(--cyan);font:600 .85rem/1.5 ui-monospace,monospace;letter-spacing:.17em;text-transform:uppercase}
+h1{margin:.16em 0 .25em;font-size:clamp(3.1rem,8.5vw,8rem);line-height:.88;letter-spacing:-.075em;max-width:7ch}
+h1 span{color:var(--cyan)}
+.hero-copy p:not(.kicker){max-width:30rem;color:#c7d9e5;font-size:clamp(1rem,2vw,1.2rem)}
+.cta{display:inline-flex;align-items:center;gap:1.5rem;margin-top:.9rem;padding:.8rem 1.1rem;border-radius:8px;background:var(--cyan);color:#06181e;text-decoration:none;font-weight:750}
+.directory{padding-block:1.6rem 5rem;scroll-margin-top:1rem}
+.directory-head{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.35rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+h2{margin:0;font-size:clamp(1.75rem,4vw,3rem);line-height:1.12;letter-spacing:-.045em}
+.directory-head p{margin:.45rem 0 0;color:var(--muted)}
+.search{display:grid;gap:.25rem;font-size:.82rem;color:var(--muted);width:min(100%,19rem)}
+.search[hidden],.card[hidden],#empty[hidden]{display:none}
+input{font:inherit;color:var(--ink);background:#101d28;border:1px solid #476271;border-radius:8px;padding:.7rem .9rem}
+.grid{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:15px;perspective:1100px}
+.card{position:relative;min-height:118px;padding:15px 17px 18px;border:1px solid var(--line);border-radius:12px;background:radial-gradient(ellipse at 0 0,hsl(var(--hue) 64% 45% / .16),transparent 70%),linear-gradient(155deg,#101c2a,#09121d);box-shadow:0 8px 18px #0004;transition:transform .23s ease,border-color .23s ease,box-shadow .23s ease}
+.card a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;text-decoration:none}
+.card a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.name{font-size:1.06rem;line-height:1.25;font-weight:750;overflow-wrap:anywhere}
+.glyph{width:37px;height:37px;display:grid;place-items:center;color:hsl(var(--hue) 85% 80%);border:1px solid hsl(var(--hue) 60% 70% / .35);border-radius:8px;background:#02091290;font-size:1.22rem}
+.arrow,.card p{color:var(--muted)}
+.card p{margin:.7rem 0 0;font-size:.88rem}
+@media(hover:hover) and (pointer:fine){.card:hover{z-index:1;transform:rotateX(5deg) rotateY(-4deg) translateY(-5px);border-color:hsl(var(--hue) 75% 67%);box-shadow:0 14px 30px #0009,0 0 18px hsl(var(--hue) 75% 55% / .18)}}
+footer{padding-block:1.4rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media(max-width:600px){.wrap{width:calc(100% - 32px)}.hero img{object-position:65% center}.hero::before{background:linear-gradient(0deg,var(--bg),transparent 38%),linear-gradient(90deg,#060d16db,#060d165c)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;transform:none!important}}
+</style>
 </head>
 <body>
-  <nav aria-label="Main navigation"><a href="./">Portfolio</a><a href="https://github.com/itspsr?tab=repositories">GitHub repositories</a></nav>
-  <main>
-    <h1>GitHub Projects by Pratik Kumar (itspsr)</h1>
-    <p>Browse public repositories for developer tools, AI applications, data analytics, and portfolio projects.</p>
-    <ul>
-      <li><a href="https://github.com/itspsr/ai-image-authenticity-checker">ai-image-authenticity-checker</a></li>
-      <li><a href="https://github.com/itspsr/anantatest">anantatest</a></li>
-      <li><a href="https://github.com/itspsr/cirrus-desk">cirrus-desk</a><p>Self-hosted Linux desktop accessible through a browser, built with Debian, XFCE, and noVNC.</p></li>
-      <li><a href="https://github.com/itspsr/class-projects">class-projects</a></li>
-      <li><a href="https://github.com/itspsr/dataset">dataset</a></li>
-      <li><a href="https://github.com/itspsr/devease">devease</a></li>
-      <li><a href="https://github.com/itspsr/draftlift">draftlift</a><p>Browser-based LinkedIn post drafting tool that works locally with templates.</p></li>
-      <li><a href="https://github.com/itspsr/emergency-contact-qr">emergency-contact-qr</a></li>
-      <li><a href="https://github.com/itspsr/Evaluation-Projects">Evaluation-Projects</a></li>
-      <li><a href="https://github.com/itspsr/exam-pyq-hub">exam-pyq-hub</a></li>
-      <li><a href="https://github.com/itspsr/free-claude-code">free-claude-code</a></li>
-      <li><a href="https://github.com/itspsr/gitcrew">gitcrew</a><p>Python CLI for running, testing, pushing, deploying, and verifying Git projects.</p></li>
-      <li><a href="https://github.com/itspsr/github.io">github.io</a></li>
-      <li><a href="https://github.com/itspsr/Holoverse-Universe-Explorer">Holoverse-Universe-Explorer</a></li>
-      <li><a href="https://github.com/itspsr/internship">internship</a></li>
-      <li><a href="https://github.com/itspsr/Internship-1">Internship-1</a></li>
-      <li><a href="https://github.com/itspsr/itspsr">itspsr</a><p>GitHub profile and project overview.</p></li>
-      <li><a href="https://github.com/itspsr/itspsr.github.io">itspsr.github.io</a><p>Source code for Pratik Kumar’s data analyst portfolio.</p></li>
-      <li><a href="https://github.com/itspsr/jarvis">jarvis</a></li>
-      <li><a href="https://github.com/itspsr/limitless-ai">limitless-ai</a><p>Self-hosted AI router for switching between model providers.</p></li>
-      <li><a href="https://github.com/itspsr/lova-note">lova-note</a></li>
-      <li><a href="https://github.com/itspsr/MATRIX-COUNTDOWN">MATRIX-COUNTDOWN</a></li>
-      <li><a href="https://github.com/itspsr/Neon-flappy-bird">Neon-flappy-bird</a></li>
-      <li><a href="https://github.com/itspsr/p-tek">p-tek</a><p>AI-powered news aggregator built with Next.js and public RSS feeds.</p></li>
-      <li><a href="https://github.com/itspsr/p-tek-launcher">p-tek-launcher</a></li>
-      <li><a href="https://github.com/itspsr/p-tek-technologies">p-tek-technologies</a></li>
-      <li><a href="https://github.com/itspsr/pitchadda">pitchadda</a><p>Founder feedback exchange with structured product reviews and waitlists.</p></li>
-      <li><a href="https://github.com/itspsr/placementscore">placementscore</a></li>
-      <li><a href="https://github.com/itspsr/timecapsule">timecapsule</a></li>
-      <li><a href="https://github.com/itspsr/trackx-legal">trackx-legal</a></li>
-      <li><a href="https://github.com/itspsr/trendpost">trendpost</a><p>Python CLI and Streamlit dashboard for drafting source-linked X posts from trending topics.</p></li>
-      <li><a href="https://github.com/itspsr/velvet-onion">velvet-onion</a><p>Self-hosted Firefox workspace with Tor routing and browser-based remote access.</p></li>
-      <li><a href="https://github.com/itspsr/WEB-SCRAPING">WEB-SCRAPING</a></li>
-      <li><a href="https://github.com/itspsr/worksheet_2">worksheet_2</a></li>
-    </ul>
-  </main>
+<header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="./"><span aria-hidden="true">◈</span> itspsr</a><a href="https://github.com/itspsr?tab=repositories">View on GitHub ↗</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="page-title">
+<picture><img src="orbit-small.webp" srcset="orbit-small.webp 1280w, orbit.webp 3840w" sizes="100vw" width="3840" height="2160" fetchpriority="high" alt=""></picture>
+<div class="wrap hero-copy">
+<p class="kicker">Pratik Kumar · GitHub</p>
+<h1 id="page-title">Project <span>Directory</span></h1>
+<p>Explore developer tools, AI applications, data analytics, and other public GitHub projects.</p>
+<a class="cta" href="#repositories">Browse 34 repositories <span aria-hidden="true">↓</span></a>
+</div>
+</section>
+<section id="repositories" class="wrap directory" aria-labelledby="repo-title">
+<div class="directory-head"><div><h2 id="repo-title">Public repositories</h2><p id="count" role="status">34 repositories</p></div><label class="search" hidden>Search repositories<input id="query" type="search" placeholder="Search by name or description" aria-controls="repo-grid"></label></div>
+<ul class="grid" id="repo-grid">
+<li class="card" style="--hue:181"><a href="https://github.com/itspsr/ai-image-authenticity-checker"><span class="glyph" aria-hidden="true">◇</span><span class="name">ai-image-authenticity-checker</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="card" style="--hue:219"><a href="https://github.com/itspsr/anantatest"><span class="glyph" aria-hidden="true">⬡</span><span class="name">anantatest</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="card" style="--hue:263"><a href="https://github.com/itspsr/cirrus-desk"><span class="glyph" aria-hidden="true">✦</span><span class="name">cirrus-desk</span><span class="arrow" aria-hidden="true">↗</span></a><p>Self-hosted Linux desktop accessible through a browser, built with Debian, XFCE, and noVNC.</p></li>
+<li class="card" style="--hue:155"><a href="https://github.com/itspsr/class-projects"><span class="glyph" aria-hidden="true">◈</span><span class="name">class-projects</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="card" style="--hue:181"><a href="https://github.com/itspsr/dataset"><span class="glyph" aria-hidden="true">◇</span><span class="name">dataset</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="card" style="--hue:219"><a href="https://github.com/itspsr/devease"><span class="glyph" aria-hidden="true">⬡</span><span class="name">devease</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="card" style="--hue:263"><a href="https://github.com/itspsr/draftlift"><span class="glyph" aria-hidden="true">✦</span><span class="name">draftlift</span><span class="arrow" aria-hidden="true">↗</span></a><p>Browser-based LinkedIn post drafting tool that works locally with templates.</p></li>
+<li class="card" style="--hue:155"><a href="https://github.com/itspsr/emergency-contact-qr"><span class="glyph" aria-hidden="true">◈</span><span class="name">emergency-contact-qr</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="card" style="--hue:181"><a href="https://github.com/itspsr/Evaluation-Projects"><span class="glyph" aria-hidden="true">◇</span><span class="name">Evaluation-Projects</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="card" style="--hue:219"><a href="https://github.com/itspsr/exam-pyq-hub"><span class="glyph" aria-hidden="true">⬡</span><span class="name">exam-pyq-hub</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="card" style="--hue:263"><a href="https://github.com/itspsr/free-claude-code"><span class="glyph" aria-hidden="true">✦</span><span class="name">free-claude-code</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="card" style="--hue:155"><a href="https://github.com/itspsr/gitcrew"><span class="glyph" aria-hidden="true">◈</span><span class="name">gitcrew</span><span class="arrow" aria-hidden="true">↗</span></a><p>Python CLI for running, testing, pushing, deploying, and verifying Git projects.</p></li>
+<li class="card" style="--hue:181"><a href="https://github.com/itspsr/github.io"><span class="glyph" aria-hidden="true">◇</span><span class="name">github.io</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="card" style="--hue:219"><a href="https://github.com/itspsr/Holoverse-Universe-Explorer"><span class="glyph" aria-hidden="true">⬡</span><span class="name">Holoverse-Universe-Explorer</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="card" style="--hue:263"><a href="https://github.com/itspsr/internship"><span class="glyph" aria-hidden="true">✦</span><span class="name">internship</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="card" style="--hue:155"><a href="https://github.com/itspsr/Internship-1"><span class="glyph" aria-hidden="true">◈</span><span class="name">Internship-1</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="card" style="--hue:181"><a href="https://github.com/itspsr/itspsr"><span class="glyph" aria-hidden="true">◇</span><span class="name">itspsr</span><span class="arrow" aria-hidden="true">↗</span></a><p>GitHub profile and project overview.</p></li>
+<li class="card" style="--hue:219"><a href="https://github.com/itspsr/itspsr.github.io"><span class="glyph" aria-hidden="true">⬡</span><span class="name">itspsr.github.io</span><span class="arrow" aria-hidden="true">↗</span></a><p>Source code for Pratik Kumar’s data analyst portfolio.</p></li>
+<li class="card" style="--hue:263"><a href="https://github.com/itspsr/jarvis"><span class="glyph" aria-hidden="true">✦</span><span class="name">jarvis</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="card" style="--hue:155"><a href="https://github.com/itspsr/limitless-ai"><span class="glyph" aria-hidden="true">◈</span><span class="name">limitless-ai</span><span class="arrow" aria-hidden="true">↗</span></a><p>Self-hosted AI router for switching between model providers.</p></li>
+<li class="card" style="--hue:181"><a href="https://github.com/itspsr/lova-note"><span class="glyph" aria-hidden="true">◇</span><span class="name">lova-note</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="card" style="--hue:219"><a href="https://github.com/itspsr/MATRIX-COUNTDOWN"><span class="glyph" aria-hidden="true">⬡</span><span class="name">MATRIX-COUNTDOWN</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="card" style="--hue:263"><a href="https://github.com/itspsr/Neon-flappy-bird"><span class="glyph" aria-hidden="true">✦</span><span class="name">Neon-flappy-bird</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="card" style="--hue:155"><a href="https://github.com/itspsr/p-tek"><span class="glyph" aria-hidden="true">◈</span><span class="name">p-tek</span><span class="arrow" aria-hidden="true">↗</span></a><p>AI-powered news aggregator built with Next.js and public RSS feeds.</p></li>
+<li class="card" style="--hue:181"><a href="https://github.com/itspsr/p-tek-launcher"><span class="glyph" aria-hidden="true">◇</span><span class="name">p-tek-launcher</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="card" style="--hue:219"><a href="https://github.com/itspsr/p-tek-technologies"><span class="glyph" aria-hidden="true">⬡</span><span class="name">p-tek-technologies</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="card" style="--hue:263"><a href="https://github.com/itspsr/pitchadda"><span class="glyph" aria-hidden="true">✦</span><span class="name">pitchadda</span><span class="arrow" aria-hidden="true">↗</span></a><p>Founder feedback exchange with structured product reviews and waitlists.</p></li>
+<li class="card" style="--hue:155"><a href="https://github.com/itspsr/placementscore"><span class="glyph" aria-hidden="true">◈</span><span class="name">placementscore</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="card" style="--hue:181"><a href="https://github.com/itspsr/timecapsule"><span class="glyph" aria-hidden="true">◇</span><span class="name">timecapsule</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="card" style="--hue:219"><a href="https://github.com/itspsr/trackx-legal"><span class="glyph" aria-hidden="true">⬡</span><span class="name">trackx-legal</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="card" style="--hue:263"><a href="https://github.com/itspsr/trendpost"><span class="glyph" aria-hidden="true">✦</span><span class="name">trendpost</span><span class="arrow" aria-hidden="true">↗</span></a><p>Python CLI and Streamlit dashboard for drafting source-linked X posts from trending topics.</p></li>
+<li class="card" style="--hue:155"><a href="https://github.com/itspsr/velvet-onion"><span class="glyph" aria-hidden="true">◈</span><span class="name">velvet-onion</span><span class="arrow" aria-hidden="true">↗</span></a><p>Self-hosted Firefox workspace with Tor routing and browser-based remote access.</p></li>
+<li class="card" style="--hue:181"><a href="https://github.com/itspsr/WEB-SCRAPING"><span class="glyph" aria-hidden="true">◇</span><span class="name">WEB-SCRAPING</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+<li class="card" style="--hue:219"><a href="https://github.com/itspsr/worksheet_2"><span class="glyph" aria-hidden="true">⬡</span><span class="name">worksheet_2</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+</ul>
+<p id="empty" hidden>Try a different search term.</p>
+</section>
+</main>
+<footer><div class="wrap"><a href="./">Pratik Kumar’s portfolio</a></div></footer>
+<script>
+const query = document.querySelector('#query');
+const repositories = [...document.querySelectorAll('.card')];
+const repositoryText = repositories.map(card => card.textContent.toLowerCase());
+const count = document.querySelector('#count');
+const empty = document.querySelector('#empty');
+query.closest('label').hidden = false;
+query.addEventListener('input', () => {
+  const terms = query.value.trim().toLowerCase().split(/\s+/);
+  let visible = 0;
+  repositories.forEach((card, index) => {
+    const matches = terms.every(term => repositoryText[index].includes(term));
+    card.hidden = !matches;
+    if (matches) visible++;
+  });
+  count.textContent = visible === 1 ? '1 repository' : visible + ' repositories';
+  empty.hidden = visible !== 0;
+});
+</script>
 </body>
 </html>

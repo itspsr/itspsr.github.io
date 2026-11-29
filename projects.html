@@ -52,6 +52,7 @@ input{font:inherit;color:var(--ink);background:#101d28;border:1px solid #476271;
 footer{padding-block:1.4rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
 @media(max-width:600px){.wrap{width:calc(100% - 32px)}.hero img{object-position:65% center}.hero::before{background:linear-gradient(0deg,var(--bg),transparent 38%),linear-gradient(90deg,#060d16db,#060d165c)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;transform:none!important}}
+.featured{padding-block:0 2rem}.featured ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.6rem 1.5rem;padding-left:1.2rem}.featured a{color:var(--cyan);text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -65,6 +66,17 @@ footer{padding-block:1.4rem;border-top:1px solid var(--line);color:var(--muted);
 <p>Explore developer tools, AI applications, data analytics, and other public GitHub projects.</p>
 <a class="cta" href="#repositories">Browse 34 repositories <span aria-hidden="true">↓</span></a>
 </div>
+</section>
+<section class="wrap featured" aria-labelledby="featured-heading">
+<h2 id="featured-heading">Featured projects</h2>
+<ul><li><a href="work/trendpost.html">TrendPost · X (Twitter) Post Drafting from Trending Topics</a></li>
+<li><a href="work/draftlift.html">Draftlift · LinkedIn Post Drafting Tool</a></li>
+<li><a href="work/gitcrew.html">GitCrew · Python CLI for Git Release Workflows</a></li>
+<li><a href="work/limitless-ai.html">LimitLess AI · Self-Hosted AI Router with Provider Fallback</a></li>
+<li><a href="work/velvet-onion.html">Velvet Onion · Self-Hosted Remote Browser with Tor Routing</a></li>
+<li><a href="work/cirrus-desk.html">Cirrus Desk · Self-Hosted Linux Desktop in a Browser</a></li>
+<li><a href="work/pitchadda.html">PitchAdda · Founder Feedback and Product Waitlists</a></li>
+<li><a href="work/p-tek.html">P-TEK Intelligence · Next.js RSS News Aggregator</a></li></ul>
 </section>
 <section id="repositories" class="wrap directory" aria-labelledby="repo-title">
 <div class="directory-head"><div><h2 id="repo-title">Public repositories</h2><p id="count" role="status">34 repositories</p></div><label class="search" hidden>Search repositories<input id="query" type="search" placeholder="Search by name or description" aria-controls="repo-grid"></label></div>

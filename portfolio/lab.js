@@ -42,7 +42,7 @@ if(q('#repos')){
  const score=r=>sort.selectedIndex===1?r.stargazers_count:sort.selectedIndex===2?freq[r.full_name]||0:-age(r);
  filtered.sort((a,b)=>score(b)-score(a));repos.replaceChildren();city.replaceChildren();
  filtered.forEach((r,i)=>{row(repos,r.name+' · '+(r.language||'Other')+' · '+r.stargazers_count+' stars · '+(freq[r.full_name]||0)+' recent events · '+r.pushed_at.slice(0,10),r.html_url);
- if(i<16){const a=document.createElement('a');a.href=r.html_url;a.title=r.name;a.textContent=r.name;a.style.height=82+150/(1+age(r)/20)+'px';city.append(a)}})
+ {const a=document.createElement('a');a.href=r.html_url;a.title=r.name+' · '+(freq[r.full_name]||0)+' events';a.textContent=r.name;a.style.height=92+80/(1+age(r)/20)+Math.min(95,Math.log2(1+(freq[r.full_name]||0))*17)+'px';city.append(a)}})
  }sort.onchange=lang.onchange=update;update()
  }catch{repos.textContent='GitHub unavailable. ';row(repos,'Open public repositories','https://github.com/itspsr?tab=repositories')}
  }load()

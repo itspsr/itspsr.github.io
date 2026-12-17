@@ -71,3 +71,14 @@ input[type=checkbox]{width:auto;display:inline;margin-right:12px}
 @media(max-width:760px){.quick{gap:14px;font-size:14px}.sky{width:min(96vw,480px)}.cosmos h1{margin:8px 0}.item{min-width:0}#city{gap:9px}.controls{flex-wrap:wrap}}
 @media print{.quick{display:none}}
 header details div{z-index:40}header details summary{white-space:nowrap}#repos a{overflow-wrap:anywhere}.cv h1{overflow-wrap:anywhere}body{overflow-wrap:break-word}video,canvas{max-width:100%}
+.avail{font-size:15px;color:var(--m);margin:14px 0}.avail:before{content:"● ";color:#adff71}.introCard{display:flex;align-items:center;gap:18px;margin:22px 0}
+#radar{width:100%;background:radial-gradient(circle,#584dc055,transparent 70%)}#radar g:hover text{fill:#acff62}
+.unlock{padding:22px;border:1px solid #abf477;border-radius:18px;color:#abf477}
+.localItem{border-top:1px solid var(--l);padding:28px 0}.localItem p,[lang=hi] p,[lang=bn] p{letter-spacing:0;line-height:1.8}
+#city a{flex-shrink:0;transform:skewY(-7deg) rotateY(-8deg);box-shadow:7px -5px #6054ab,9px -7px #1a314a}
+.cockpit:before{display:none}.cockpit{border-radius:38% 38% 12% 12%}
+.flow button{white-space:normal}#roles{margin:28px 0}#rolePDF{margin:6px 10px 6px 0}
+.arch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:28px 0}.arch button{position:relative;width:100%;min-height:100px;border-radius:16px;line-height:1.6}.arch button:not(:last-child):after{position:absolute;left:100%;top:38%;content:'→';width:24px;color:var(--m)}
+@media(max-width:760px){.intro>.avail{order:-2;margin:12px 0;text-align:center}.arch{grid-template-columns:1fr}.arch button{min-height:56px}.arch button:not(:last-child):after{left:46%;top:100%;content:'↓'}[lang=hi] h1,[lang=bn] h1{letter-spacing:0;line-height:1.3}}
+
+#radar text{font-size:13px}#planetHint{max-width:90%}#rolePDF{white-space:normal}#skillmap button{min-height:44px}.sky{min-width:0}#localQuery{font-size:18px}

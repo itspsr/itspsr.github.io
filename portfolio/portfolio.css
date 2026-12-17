@@ -11,3 +11,20 @@ input,textarea,select,pre{display:block;border:1px solid #574777;background:#141
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}html{scroll-behavior:smooth}.orbit span,body:after,.laptop div{animation:wave 6s ease-in-out infinite alternate}.orbit span:nth-child(2){animation-delay:-4s}body:after{animation-duration:11s}.laptop div{animation-name:turn}@keyframes wave{to{translate:0 -13px}}@keyframes turn{to{transform:rotateY(9deg) rotateX(4deg)}}}
 @media(max-width:760px){.duo{grid-template-columns:100%}.external{font-size:13px;padding:10px}.logo{font-size:17px}.orbit span{font-size:11px;padding:8px}.metrics{gap:4px}.metrics small{font-size:10px}.stamp{left:-4%}.hero h1{font-size:18vw}.frame{width:90%}.timeline:before{top:40px}.duo:has(.item){gap:0}body:before,body:after{inset-inline:0}.orbit span:nth-child(2){right:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.cosmos{display:grid;grid-template-columns:38% 62%;align-items:center;padding:30px 0;min-height:65vh}
+.sky{grid-area:1/2;background:radial-gradient(circle,#5149bd55 40%,transparent 67%)}
+#globe{display:block;aspect-ratio:1}
+.intro{grid-area:1/1}
+.identity,.controls{display:flex;align-items:center;gap:16px}
+.identity img,.passport{width:84px;aspect-ratio:7/9;object-fit:cover;object-position:50% 23%;border-radius:8px;border:1px solid #797890}
+.identity strong{font-size:22px}.identity small{margin-top:6px;font-size:11px}
+.cosmos h1{font-size:clamp(50px,6vw,96px);line-height:.94;margin:26px 0}
+.controls{gap:12px}.controls button{padding:10px 16px}.controls span,.directory{font:600 14px monospace;color:#baff62}
+#focus{margin:26px 0 8px;min-height:172px}#focus h3{font-size:clamp(24px,2.2vw,32px)}#focus p{font-size:18px;margin:10px 0}
+.bio{grid-template-columns:auto 100px}.bio h1{font-size:64px}.passport{align-self:start}
+@media(max-width:760px){
+.cosmos{display:flex;flex-direction:column;min-height:0;padding:20px 0}.intro{display:contents}
+.identity{order:-2;align-self:flex-start}.identity img,.passport{width:63px}.identity strong{font-size:18px}.identity small{font-size:10px}
+.cosmos h1{order:-1;font-size:clamp(28px,8vw,44px);margin:20px 0 0}.cosmos h1 br{display:none}.cosmos h1 br+em{margin:0}
+.sky{width:min(100%,49svh)}#focus{width:100%;min-height:0;text-align:center;margin:20px 0 6px}.controls{gap:9px}.controls button{padding:10px 13px}.bio{display:flex;flex-direction:column-reverse;align-items:start}}

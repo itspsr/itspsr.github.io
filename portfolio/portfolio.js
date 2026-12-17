@@ -1,4 +1,4 @@
-const search=document.querySelector('input');
+const search=document.querySelector('input[type=search]');
 if(search) search.oninput=()=>{
  let count=0;
  document.querySelectorAll('.card').forEach(card=>{

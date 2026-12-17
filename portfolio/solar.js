@@ -56,9 +56,11 @@ if($s('#solar')||cards.length||$s('#stats')){
  })()
 }
 if(!$s('#solar'))return;
+let quality='Auto';try{quality=localStorage.getItem('pk6quality')||'Auto';if(localStorage.getItem('pk6autoTheme')==='1'){const hr=new Date().getHours();apply(hr<6||hr>=20?'AMOLED':hr>=17?'Mars':'Galaxy')}}catch{}
+if(quality==='Auto')quality=innerWidth<760?'Low':'Medium';
 const canvas=$s('#solar'),ctx=canvas.getContext('2d'),circle=(x,y,r,fill)=>{ctx.fillStyle=fill;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()};
 let clock=0,paused=motionOff,visible=false,last=0,raf,points=[],flight=null,drag=null;
-const stars=Array.from({length:220},()=>[Math.random()*1000,Math.random()*900,Math.random()*1.8+.5]);
+const stars=Array.from({length:quality==='Low'?65:quality==='Ultra'?390:190},()=>[Math.random()*1000,Math.random()*900,Math.random()*1.8+.5]);
 const hues=[173,282,216,262,34,321,188,5,348,61,94,150,40,300,206,19];
 function paint(now){
  const mars=theme.value==='Mars',hole=theme.value==='Black Hole',mono=theme.value==='AMOLED',tone=mars?'#ff9b6a':hole?'#ffa853':mono?'#f5f5f5':'#89edff';
@@ -77,7 +79,9 @@ function paint(now){
  const size=24+(i*7)%14,h=mono?200:mars?10+(i*9)%45:hues[i],sat=mono?0:76;
  let g=ctx.createRadialGradient(x-size*.38,y-size*.45,1,x,y,size);
  [93,61,29,8].forEach((l,j)=>g.addColorStop([0,.45,.85,1][j],'hsl('+h+','+sat+'%,'+l+'%)'));
- circle(x,y,size,g);ctx.lineWidth=3;ctx.strokeStyle='hsla('+h+','+sat+'%,81%,.85)';
+ circle(x,y,size,g);
+ if(quality!=='Low'){ctx.save();ctx.beginPath();ctx.arc(x,y,size,0,Math.PI*2);ctx.clip();ctx.translate(x,y);ctx.rotate(i*.42);
+ for(let band=-3;band<=3;band++){ctx.beginPath();ctx.ellipse(0,band*size*.29,size*1.3,size*.14,0,0,Math.PI*2);ctx.strokeStyle=band%2?'#ffffff24':'#03042526';ctx.lineWidth=2;ctx.stroke()}ctx.restore()}ctx.lineWidth=3;ctx.strokeStyle='hsla('+h+','+sat+'%,81%,.85)';
  if(i%3===0){ctx.beginPath();ctx.ellipse(x,y,size*1.58,size*.28,-.41,0,Math.PI*2);ctx.stroke()}
  if(i===selected){ctx.strokeStyle=tone;ctx.beginPath();ctx.arc(x,y,size+10,0,7);ctx.stroke()}
  ctx.font='bold 20px Arial';ctx.textAlign='center';ctx.fillStyle=i===selected?tone:'#eeeeff';ctx.fillText(listData[i][1],Math.min(900,Math.max(100,x)),y+size+32,176);
@@ -97,7 +101,7 @@ function zoom(q){
  canvas.style.transformOrigin=q.x/10+'% '+q.y/9+'%';
  canvas.animate([{transform:'scale(1)'},{transform:'scale(4)',opacity:.15}],{duration:480,easing:'ease-in'}).finished.then(()=>location.href=url)
 }
-function frame(t){if(t-last>=32){if(!paused)clock+=Math.min(70,t-last);last=t;paint(t)}if(!paused||flight)raf=requestAnimationFrame(frame)}
+function frame(t){if(t-last>=(quality==='Low'?48:quality==='Ultra'?15:31)){if(!paused)clock+=Math.min(70,t-last);last=t;paint(t)}if(!paused||flight)raf=requestAnimationFrame(frame)}
 function sync(){cancelAnimationFrame(raf);last=performance.now();$s('#motion').textContent=paused?'Play':'Pause';paint(last);if(visible&&!document.hidden&&(!paused||flight))raf=requestAnimationFrame(frame)}
 render=()=>{
  $s('#focus').innerHTML=summary(selected);$s('#focus').append(commitLink(selected));
@@ -112,6 +116,9 @@ function go(i,open=false){
 $s('#motion').onclick=()=>{paused=!paused;sync()};
 $s('#prev').onclick=()=>go(ranking[(ranking.indexOf(selected)+15)%16]);
 $s('#next').onclick=()=>go(ranking[(ranking.indexOf(selected)+1)%16]);
+const hint=$s('#planetHint');
+canvas.addEventListener('pointermove',e=>{if(drag||e.pointerType==='touch')return;let b=canvas.getBoundingClientRect(),x=(e.clientX-b.left)*1000/b.width,y=(e.clientY-b.top)*900/b.height;const p=points.find(p=>Math.hypot(x-p.x,y-p.y)<55);hint.textContent=p?listData[p.i][1]+' · '+listData[p.i][3]:'';if(theme.value==='Black Hole'&&!motionOff)canvas.style.transform='perspective(900px) rotateY('+((x-500)/95)+'deg) rotateX('+((450-y)/95)+'deg)'});
+canvas.onpointerleave=()=>{hint.textContent='';canvas.style.transform=''};
 canvas.onpointerdown=e=>{drag=[e.clientX,clock];canvas.setPointerCapture(e.pointerId);paused=true;sync()};
 canvas.onpointermove=e=>{if(drag){clock=(drag[1]+(e.clientX-drag[0])*120+6560000)%6560000;paint(performance.now())}};
 canvas.onpointerup=e=>{if(drag&&Math.abs(e.clientX-drag[0])<7){let b=canvas.getBoundingClientRect(),x=(e.clientX-b.left)*1000/b.width,y=(e.clientY-b.top)*900/b.height;const p=points.find(p=>Math.hypot(x-p.x,y-p.y)<55);if(p)go(p.i,true)}drag=null};

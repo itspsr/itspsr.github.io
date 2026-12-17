@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://itspsr.github.io/sitemap.xml
+Sitemap: https://itspsr.github.io/bharatbox/sitemap.xml
